@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4b6cb7">
+    <title>LukGPT | Advanced AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/default.min.css">
+    <!-- Mobile touch icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/svgs/solid/robot.svg">
+</head>
+<body>
+    <!-- Side Drawer -->
+    <div class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <h2>LukGPT</h2>
+            <button class="close-drawer" id="closeDrawer">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="drawer-content">
+            <div class="drawer-section">
+                <h3>Chat Management</h3>
+                <button id="clearButton" class="drawer-button">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Clear Chat</span>
+                </button>
+                <button id="exportButton" class="drawer-button">
+                    <i class="fas fa-download"></i>
+                    <span>Export Chat</span>
+                </button>
+                <button id="saveButton" class="drawer-button">
+                    <i class="fas fa-save"></i>
+                    <span>Save Chat</span>
+                </button>
+                <button id="loadButton" class="drawer-button">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Load Chat</span>
+                </button>
+            </div>
+            
+            <div class="drawer-section">
+                <h3>Settings</h3>
+                <button id="themeButton" class="drawer-button">
+                    <i class="fas fa-moon"></i>
+                    <span>Toggle Theme</span>
+                </button>
+                <button id="voiceButton" class="drawer-button">
+                    <i class="fas fa-microphone"></i>
+                    <span>Voice Input</span>
+                </button>
+            </div>
+            
+            <div class="drawer-section">
+                <h3>Information</h3>
+                <div class="info-item">
+                    <p><i class="fas fa-info-circle"></i> LukGPT v1.0</p>
+                </div>
+                <div class="info-item">
+                    <p><i class="fas fa-robot"></i> AI Model: Mistral 7B</p>
+                </div>
+                <div class="info-item">
+                    <p><i class="fas fa-database"></i> Database: IndexedDB/LocalStorage</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Overlay for drawer -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <button class="menu-button" id="menuButton">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>LukGPT</h1>
+                </div>
+            </div>
+            <p>Advanced AI Conversational Assistant</p>
+        </header>
+        
+        <main>
+            <div class="chat-container">
+                <div class="chat-history" id="chatHistory">
+                    <div class="message bot-message">
+                        <div class="avatar bot-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm LukGPT, your advanced AI assistant. How can I help you today?</p>
+                            <div class="timestamp">Just now</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="avatar bot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-area">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="Message LukGPT..." 
+                        rows="1"
+                    ></textarea>
+                    <button id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>LukGPT &copy; 2023 | Advanced AI Chatbot</p>
+        </footer>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
